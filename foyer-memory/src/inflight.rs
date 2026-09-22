@@ -156,18 +156,6 @@ where
     next_id: usize,
 }
 
-impl<E, S, I> Default for InflightManager<E, S, I>
-where
-    E: Eviction,
-    E::Key: Key,
-    S: HashBuilder,
-    I: Indexer<Eviction = E>,
-{
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl<E, S, I> InflightManager<E, S, I>
 where
     E: Eviction,
